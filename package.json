@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "webpack-dev-server --inline --progress --config build/webpack.dev.conf.js",
     "start": "npm run dev",
-    "build": "node build/build.js --report=true"
+    "build": "node build/build.js --report=true",
+    "postinstall": "node scripts/patch-http-deceiver.js"
   },
   "dependencies": {
     "axios": "^0.19.0",
@@ -45,7 +46,7 @@
     "friendly-errors-webpack-plugin": "^1.6.1",
     "html-webpack-plugin": "^2.30.1",
     "node-notifier": "^5.1.2",
-    "node-sass": "^4.12.0",
+    "node-sass": "npm:sass@^1.77.8",
     "optimize-css-assets-webpack-plugin": "^3.2.0",
     "ora": "^1.2.0",
     "portfinder": "^1.0.13",
@@ -65,9 +66,13 @@
     "webpack-dev-server": "^2.11.3",
     "webpack-merge": "^4.1.0"
   },
+  "overrides": {
+    "fsevents": "^2.3.2",
+    "tar": "^8.0.0"
+  },
   "engines": {
-    "node": ">= 6.0.0",
-    "npm": ">= 3.0.0"
+    "node": ">= 18.0.0",
+    "npm": ">= 10.0.0"
   },
   "browserslist": [
     "> 1%",
